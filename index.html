@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حصن المسلم الكتاب الكامل - Mohamed Waleed</title>
+    <style>
+        :root {
+            --primary: #4A1525;
+            --secondary: #6B1D34;
+            --accent: #D4AF37;
+            --success: #27ae60;
+            --bg: #FDFBF7;
+            --text: #2C2C2C;
+            --font-size: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Amiri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            position: relative;
+        }
+
+        /* Watermark Pattern Background */
+        body::before {
+            content: "Mohamed Waleed Mohamed Waleed Mohamed Waleed Mohamed Waleed Mohamed Waleed Mohamed Waleed Mohamed Waleed Mohamed Waleed";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.04);
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            word-break: break-all;
+            line-height: 2.2;
+            padding: 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .back-icon {
+            cursor: pointer;
+            font-size: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .screen {
+            display: none;
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .menu-btn {
+            background: white;
+            border: 2px solid #e0dcd0;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.98);
+            background: #f7f5ef;
+        }
+
+        .azkar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .azkar-card {
+            background: white;
+            padding: 14px;
+            border-radius: 10px;
+            border-right: 4px solid var(--accent);
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .counter-box {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .counter-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .skip-btn {
+            background: none;
+            border: none;
+            color: #c0392b;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .zekr-text-display {
+            font-size: var(--font-size);
+            color: var(--primary);
+            font-weight: bold;
+            max-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.8;
+            text-align: center;
+            padding: 8px;
+            margin-bottom: 5px;
+            background: #faf8f5;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .reference-box {
+            background: #f4f1ea;
+            font-size: 12px;
+            color: #555;
+            padding: 6px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            max-height: 70px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+
+        .target-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .count-display {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--success);
+            margin: 2px 0;
+        }
+
+        .big-click-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 50%;
+            width: 85px;
+            height: 85px;
+            margin: 0 auto;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+            transition: 0.1s;
+        }
+
+        .big-click-btn:active {
+            transform: scale(0.9);
+            background: #219653;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .form-group select, .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .tiktok-box {
+            text-align: center;
+            padding: 30px 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tiktok-link {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .about-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 5px;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <span class="back-icon" id="backBtn" onclick="goHome()">➔ الرئيسية</span>
+            <span id="headerTitle">حصن المسلم الكامل</span>
+            <span style="font-size: 11px; color: var(--accent);">Mohamed Waleed</span>
+        </header>
+
+        <!-- 1. Main Menu Screen -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-grid">
+                <div class="menu-btn" onclick="openScreen('azkarCategories', 'فهرس الكتاب كاملاً')">
+                    <span>📖 فهرس الكتاب كاملاً (جميع الأبواب)</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('quranScreen', 'المصحف الشريف')">
+                    <span>📖 تصفح المصحف الشريف والآيات</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('soloTasbihScreen', 'التسبيح المنفرد')">
+                    <span>📿 التسبيح المنفرد (100 مرة وأكثر)</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('addZekrScreen', 'إضافة ذكر جديد')">
+                    <span>➕ إضافة ذكر خاص بك</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('settingsScreen', 'إعدادات التطبيق')">
+                    <span>⚙️ إعدادات الخط والتحكم</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('tiktokScreen', 'صفحة تيك توك')">
+                    <span>🎵 تابعني على تيك توك</span> <span>➔</span>
+                </div>
+                <div class="menu-btn" onclick="openScreen('aboutScreen', 'حول التطبيق')">
+                    <span>ℹ️ حول التطبيق (Mohamed Waleed)</span> <span>➔</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Azkar Categories Screen -->
+        <div id="azkarCategories" class="screen">
+            <div class="azkar-list" id="categoriesListContainer"></div>
+        </div>
+
+        <!-- 3. Counter Screen -->
+        <div id="counterScreen" class="screen">
+            <div class="counter-box">
+                <div>
+                    <div class="counter-header-bar">
+                        <span id="counterProgressIndicator">ذكر 1 من 1</span>
+                        <button class="skip-btn" onclick="skipZekr()">تخطي الذكر ➔</button>
+                    </div>
+                    <div class="zekr-text-display" id="zekrTextDisplay">سُبْحَانَ اللَّهِ</div>
+                    <div class="reference-box" id="zekrRefDisplay">[ حصن المسلم ]</div>
+                    <div class="target-info" id="targetInfoDisplay">العدد المطلوب: 1</div>
+                    <div class="count-display" id="countDisplay">0</div>
+                </div>
+                <div>
+                    <button class="big-click-btn" onclick="incrementCount()">سبح</button>
+                    <button class="action-btn" style="background:#c0392b; padding:8px; margin-top:6px;" onclick="resetCount()">تصفير العد</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Solo Tasbih Screen -->
+        <div id="soloTasbihScreen" class="screen">
+            <div class="counter-box">
+                <div>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label>اختر الذكر للتسبيح المنفرد:</label>
+                        <select id="soloZekrSelect" onchange="resetSoloCount()">
+                            <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+                            <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+                            <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+                            <option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+                            <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
+                            <option value="أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option>
+                            <option value="صَلَّى اللَّهُ عَلَى مُحَمَّدٍ">صَلَّى اللَّهُ عَلَى مُحَمَّدٍ</option>
+                        </select>
+                    </div>
+                    <div class="target-info">الهدف المفضل: 100 مرة</div>
+                    <div class="count-display" id="soloCountDisplay">0</div>
+                </div>
+                <div>
+                    <button class="big-click-btn" onclick="incrementSoloCount()">تسبيح</button>
+                    <button class="action-btn" style="background:#c0392b; padding:8px; margin-top:6px;" onclick="resetSoloCount()">إعادة الصفر</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Add Zekr Screen -->
+        <div id="addZekrScreen" class="screen">
+            <div class="about-box">
+                <h3 style="color:var(--primary); margin-bottom:15px;">إضافة ذكر جديد لقائمتك</h3>
+                <div class="form-group">
+                    <label>نص الذكر:</label>
+                    <textarea id="newZekrText" rows="3" placeholder="اكتب الذكر هنا..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>عدد التكرار المطلوب:</label>
+                    <input type="number" id="newZekrCount" value="3" min="1" max="1000">
+                </div>
+                <button class="action-btn" onclick="saveCustomZekr()">حفظ الذكر</button>
+            </div>
+        </div>
+
+        <!-- 6. Settings Screen -->
+        <div id="settingsScreen" class="screen">
+            <div class="about-box">
+                <h3 style="color:var(--primary); margin-bottom:15px;">إعدادات التطبيق</h3>
+                <div class="form-group">
+                    <label>حجم الخط:</label>
+                    <select id="fontSizeSelect" onchange="changeFontSize(this.value)">
+                        <option value="16px">صغير</option>
+                        <option value="19px" selected>متوسط</option>
+                        <option value="23px">كبير جداً</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تقييم التطبيق:</label>
+                    <div style="font-size: 24px; color: var(--accent);">⭐⭐⭐⭐⭐</div>
+                    <p style="font-size: 13px; color: #666; margin-top: 5px;">شكراً لاستخدامك التطبيق، تقييمك يسعدنا!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. TikTok Screen -->
+        <div id="tiktokScreen" class="screen">
+            <div class="tiktok-box">
+                <h2 style="color: var(--primary);">حساب تيك توك الرسمي</h2>
+                <p style="color: #666; margin-top: 10px; font-size: 15px;">تابع أحدث الفيديوهات والمحتوى الديني المميز مباشرة:</p>
+                <a href="https://tiktok.com/@mohamed1.waleed1" target="_blank" class="tiktok-link">زور صفحتي على تيك توك ➔</a>
+            </div>
+        </div>
+
+        <!-- 8. About Screen -->
+        <div id="aboutScreen" class="screen">
+            <div class="about-box">
+                <h2 style="color: var(--primary);">حول التطبيق</h2>
+                <p style="margin-top: 15px; font-size: 16px; color: #444;">
+                    تطبيق <b>حصن المسلم الكامل</b> الموثق من الكتاب والسنة للشيخ سعيد القحطاني.
+                </p>
+                <div style="margin-top: 20px; padding: 12px; background: #fdf8e2; border-radius: 8px; border: 1px solid var(--accent);">
+                    <p style="font-weight: bold; color: var(--primary);">تصميم وتطوير:</p>
+                    <p style="font-size: 18px; color: #b7950b; font-weight: bold; margin-top: 5px;">Mohamed Waleed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Quran Screen -->
+        <div id="quranScreen" class="screen">
+            <div class="about-box" style="text-align: right;">
+                <h3 style="color:var(--primary); margin-bottom:15px; text-align: center;">فهرس السور</h3>
+                <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 10px;">اختر السورة لعرضها:</p>
+                <div id="quranSurahsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 350px; overflow-y: auto;">
+                    <!-- سيتم تعبئة السور هنا برمجياً -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quran Read Screen -->
+        <div id="quranReadScreen" class="screen">
+            <div class="counter-box">
+                <div>
+                    <div class="counter-header-bar">
+                        <span id="surahTitleHeader">اسم السورة</span>
+                        <button class="skip-btn" onclick="openScreen('quranScreen', 'المصحف الشريف')">➔ رجوع للسور</button>
+                    </div>
+                    <div class="zekr-text-display" id="quranAyatDisplay" style="max-height: 280px; font-size: 20px; line-height: 2.2;">
+                        جاري تحميل الآيات...
+                    </div>
+                </div>
+                <div>
+                    <button class="action-btn" onclick="nextAyatPage()">الآيات التالية ➔</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة © Mohamed Waleed 2026
+    </footer>
+
+    <script>
+        let currentCount = 0;
+        let currentZekrIndex = 0;
+        let activeAzkarList = [];
+        let soloCount = 0;
+
+        let customAzkarList = JSON.parse(localStorage.getItem('myCustomAzkar')) || [];
+
+        const azkarGroups = {
+            morning: [
+                { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ.", count: 1, ref: "رواه أبو داود برقم ٣٦٦٧ وحسنه الألباني" },
+                { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", count: 1, ref: "آية الكرسي - رواه النسائي وصححه الألباني" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.", count: 3, ref: "سورة الإخلاص (ثلاث مرات)" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ * مِنْ شَرِّ مَا خَلَقَ * وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ * وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ * وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.", count: 3, ref: "سورة الفلق (ثلاث مرات)" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ * مَلِكِ النَّاسِ * إِلَهِ النَّاسِ * مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ * الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ * مِنَ الْجِنَّةِ وَالنَّاسِ.", count: 3, ref: "سورة الناس (ثلاث مرات)" },
+                { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", count: 1, ref: "رواه مسلم (رقم 2723)" },
+                { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", count: 1, ref: "رواه الترمذي (رقم 3391)" },
+                { text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", count: 1, ref: "سيد الاستغفار - رواه البخاري" },
+                { text: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", count: 4, ref: "رواه أبو داود (رقم 5069)" },
+                { text: "اللَّهُمَّ مَا أَصْبَحَ بي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", count: 1, ref: "رواه أبو داود (رقم 5073)" },
+                { text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: 7, ref: "رواه أبو داود مرفوعاً وموقوفاً" },
+                { text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3, ref: "رواه أبو داود والترمذي" },
+                { text: "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", count: 1, ref: "رواه أحمد في المسند (3/406)" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", count: 3, ref: "رواه مسلم (رقم 2726)" },
+                { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.", count: 3, ref: "رواه أبو داود (رقم 5090)" },
+                { text: "اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.", count: 3, ref: "رواه أبو داود (رقم 5090)" },
+                { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي.", count: 1, ref: "رواه أبو داود وابن ماجه" },
+                { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", count: 1, ref: "رواه الحاكم وصححه الألباني" },
+                { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّى أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.", count: 1, ref: "رواه أبو داود (رقم 5084)" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100, ref: "رواه مسلم" },
+                { text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 10, ref: "رواه البخاري ومسلم" },
+                { text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", count: 100, ref: "رواه البخاري ومسلم" },
+                { text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", count: 3, ref: "رواه أبو داود والترمذي" }
+            ],
+            evening: [
+                { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ.", count: 1, ref: "رواه أبو داود برقم ٣٦٦٧ وحسنه الألباني" },
+                { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", count: 1, ref: "آية الكرسي - من قالها حين أمسى حُفظ من الجن حتى يُصبح (رواه النسائي)" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.", count: 3, ref: "سورة الإخلاص (ثلاث مرات)" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ * مِنْ شَرِّ مَا خَلَقَ * وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ * وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ * وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.", count: 3, ref: "سورة الفلق (ثلاث مرات)" },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ * مَلِكِ النَّاسِ * إِلَهِ النَّاسِ * مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ * الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ * مِنَ الْجِنَّةِ وَالنَّاسِ.", count: 3, ref: "سورة الناس (ثلاث مرات)" },
+                { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", count: 1, ref: "رواه مسلم (رقم 2723)" },
+                { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", count: 1, ref: "رواه الترمذي (رقم 3391)" },
+                { text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", count: 1, ref: "سيد الاستغفار - رواه البخاري" },
+                { text: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", count: 4, ref: "رواه أبو داود" },
+                { text: "اللَّهُمَّ مَا أَمْسَى بي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", count: 1, ref: "رواه أبو داود" },
+                { text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: 7, ref: "رواه أبو داود" },
+                { text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: 3, ref: "رواه أبو داود والترمذي" },
+                { text: "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", count: 1, ref: "رواه أحمد" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", count: 3, ref: "رواه مسلم" },
+                { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.", count: 3, ref: "رواه أبو داود" },
+                { text: "اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.", count: 3, ref: "رواه أبو داود" },
+                { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي.", count: 1, ref: "رواه أبو داود وابن ماجه" },
+                { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", count: 1, ref: "رواه الحاكم" },
+                { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّى أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا.", count: 1, ref: "رواه أبو داود" },
+                { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100, ref: "رواه مسلم" },
+                { text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", count: 10, ref: "رواه البخاري ومسلم" },
+                { text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", count: 100, ref: "رواه البخاري ومسلم" },
+                { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: 3, ref: "رواه أحمد والترمذي" },
+                { text: "اللَّهُمَّ صَلِّ وَسَلَّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", count: 10, ref: "رواه الطبراني" },
+                { text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", count: 3, ref: "رواه أبو داود والترمذي" }
+            ],
+            sleep: [
+                { text: "جمع كفيه ثم نفث فيهما وقرأ: (قل هو الله أحد) و(قل أعوذ برب الفلق) و(قل أعوذ برب الناس) ثم مسح بهما ما استطاع من جسده (يفعل ذلك ثلاث مرات).", count: 3, ref: "متفق عليه" },
+                { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ... (آية الكرسي)", count: 1, ref: "رواه البخاري" },
+                { text: "قراءة آخري سورة البقرة من آية (آمن الرسول بمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ...) إلى آخر السورة.", count: 1, ref: "متفق عليه" },
+                { text: "بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِه عِبَادَكَ الصَّالِحِينَ.", count: 1, ref: "متفق عليه" },
+                { text: "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّى أَسْأَلُكَ الْعَافِيَةَ.", count: 1, ref: "رواه مسلم" },
+                { text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.", count: 3, ref: "رواه أبو داود والترمذي" },
+                { text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.", count: 1, ref: "رواه البخاري" },
+                { text: "سُبْحَانَ اللَّهِ (33)، وَالْحَمْدُ لِلَّهِ (33)، وَاللَّهُ أَكْبَرُ (34).", count: 1, ref: "متفق عليه" },
+                { text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ...", count: 1, ref: "رواه مسلم" }
+            ],
+            wake_up: [
+                { text: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.", count: 1, ref: "رواه البخاري" },
+                { text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ العلي العظيم، رب اغفر لي.", count: 1, ref: "رواه البخاري" },
+                { text: "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي وَرَدَّ عَلَيَّ رُوحِي وَأَذِنَ لي بِذِكْرِهِ.", count: 1, ref: "رواه الترمذي" },
+                { text: "إن في خلق السماوات والأرض واختلاف الليل والنهار لآيات لأولي الألباب... (آيات آل عمران الأخيرة)", count: 1, ref: "رواه البخاري ومسلم" }
+            ],
+            dress_undress: [
+                { text: "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.", count: 1, ref: "رواه أبو داود والترمذي" },
+                { text: "اللَّهُمَّ لَكَ الْحَمْدُ أْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْر ما صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ ما صُنِعَ لَهُ.", count: 1, ref: "رواه أبو داود والترمذي" },
+                { text: "عند وضع الثياب: بِسْمِ اللَّهِ.", count: 1, ref: "رواه الترمذي" }
+            ],
+            toilet_adhkar: [
+                { text: "عند دخول الخلاء: (بِسْمِ اللَّهِ) اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ.", count: 1, ref: "متفق عليه" },
+                { text: "عند الخروج من الخلاء: غُفْرَانَكَ.", count: 1, ref: "رواه أصحاب السنن" }
+            ],
+            ablution_adhkar: [
+                { text: "قبل الوضوء: بِسْمِ اللَّهِ.", count: 1, ref: "رواه أبو داود وابن ماجه" },
+                { text: "بعد الفراغ من الوضوء: أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.", count: 1, ref: "رواه مسلم" },
+                { text: "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.", count: 1, ref: "رواه الترمذي" },
+                { text: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.", count: 1, ref: "رواه النسائي" }
+            ],
+            home_adhkar: [
+                { text: "عند الخروج من المنزل: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", count: 1, ref: "رواه أبو داود والترمذي" },
+                { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ، أَوْ أُضَلَّ، أَوْ أَزِلَّ، أَوْ أُزَلَّ، أَوْ أَظْلِمَ، أَوْ أُظْلَمَ، أَوْ أَجْهَلَ، أَوْ يُجْهَلَ عَلَيَّ.", count: 1, ref: "أصحاب السنن" },
+                { text: "عند دخول المنزل: بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا، ثم ليُسَلِّم على أهله.", count: 1, ref: "رواه أبو داود" }
+            ],
+            mosque_adhkar: [
+                { text: "عند الذهاب إلى المسجد: اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي بَصَرِي نُوراً...", count: 1, ref: "رواه مسلم" },
+                { text: "عند دخول المسجد: أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ.", count: 1, ref: "رواه أبو داود" },
+                { text: "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لي أَبْوَابَ رَحْمَتِكَ.", count: 1, ref: "رواه ابن ماجه" },
+                { text: "عند الخروج من المسجد: بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ.", count: 1, ref: "رواه ابن ماجه" }
+            ],
+            adhan_adhkar: [
+                { text: "يقول مثل ما يقول المؤذن إلا في (حي على الصلاة وحي على الفلاح) فيقول: (لا حول ولا قوة إلا بالله).", count: 1, ref: "متفق عليه" },
+                { text: "وأنا أشهَدُ أنْ لا إله إلا الله وحدَهُ لا شريكَ له وأنَّ محمداً عبدُه ورسولُه، رضيتُ بالله رباً وبمحمدٍ رسولاً وبالإسلام ديناً.", count: 1, ref: "رواه مسلم" },
+                { text: "يُصلي على النبي صلى الله عليه وسلم بعد فراغه من إجابة المؤذن.", count: 1, ref: "رواه مسلم" },
+                { text: "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَاماً مَحْمُوداً الَّذِي وَعَدْتَهُ.", count: 1, ref: "رواه البخاري" }
+            ],
+            prayer_adhkar: [
+                { text: "دعاء الاستفتاح: اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ...", count: 1, ref: "متفق عليه" },
+                { text: "سبحانك اللهم وبحمدك وتبارك اسمك وتعالى جدك ولا إله غيرك.", count: 1, ref: "أصحاب السنن" },
+                { text: "أدعوية الركوع: سُبْحَانَ رَبِّيَ الْعَظِيمِ (ثلاثاً).", count: 3, ref: "متفق عليه" },
+                { text: "أدعوية الاعتدال من الركوع: رَبَّنَا وَلَكَ الْحَمْدُ حَمْداً كَثِيراً طَيِّباً مُبَارَكاً فِيهِ.", count: 1, ref: "رواه البخاري" },
+                { text: "أدعوية السجود: سُبْحَانَ رَبِّيَ الْأَعْلَى (ثلاثاً).", count: 3, ref: "متفق عليه" },
+                { text: "دعاء الجلسة بين السجدتين: رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي.", count: 2, ref: "رواه أبو داود" },
+                { text: "التشهد الأخير: التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...", count: 1, ref: "متفق عليه" },
+                { text: "الصلاة الإبراهيمية: اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ...", count: 1, ref: "متفق عليه" },
+                { text: "الدعاء قبل السلام: اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ...", count: 1, ref: "متفق عليه" }
+            ],
+            food_adhkar: [
+                { text: "بِسْمِ اللَّهِ (إذا أطعم أحدكم طعاماً فليقل، فإن نسي في أوله فليقل: باسم الله في أوله وآخره).", count: 1, ref: "رواه الترمذي وأبو داود" },
+                { text: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.", count: 1, ref: "رواه أصحاب السنن" }
+            ],
+            travel_adhkar: [
+                { text: "تكبير ثلاثاً عند الركوب، ثم: سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنا لَمُنْقَلِبُونَ.", count: 1, ref: "رواه مسلم" },
+                { text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى.", count: 1, ref: "رواه مسلم" }
+            ],
+            sickness_ruqyah: [
+                { text: "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ.", count: 1, ref: "رواه البخاري" },
+                { text: "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ (سبع مرات).", count: 7, ref: "رواه الترمذي وأبو داود" }
+            ],
+            distress_duaa: [
+                { text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ...", count: 1, ref: "متفق عليه" },
+                { text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ.", count: 1, ref: "رواه الترمذي" }
+            ],
+            various_adhkar: [
+                { text: "دعاء الريح: اللَّهُمَّ إِنِّى أَسْأَلُكَ خَيْرَهَا وَخَيْرَ ما فِيهَا...", count: 1, ref: "رواه مسلم" },
+                { text: "دعاء المطر: اللَّهُمَّ صَيِّباً نَافِعاً.", count: 1, ref: "رواه البخاري" },
+                { text: "كفارة المجلس: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.", count: 1, ref: "أصحاب السنن" }
+            ],
+            custom: customAzkarList
+        };
+
+        function updateCategoriesUI() {
+            const container = document.getElementById('categoriesListContainer');
+            let customHtml = '';
+            if(customAzkarList.length > 0) {
+                customHtml = `<div class="azkar-card" style="border-right-color: var(--success);" onclick="loadAzkarGroup('custom', 'أذكاري الخاصة')">
+                    <span>⭐ أذكاري الخاصة المضافة (${customAzkarList.length})</span> <span>➔</span>
+                </div>`;
+            }
+            
+            container.innerHTML = `
+                <div class="azkar-card" onclick="loadAzkarGroup('morning', 'أذكار الصباح الكاملة')">
+                    <span>🌅 أذكار الصباح (كاملة وموثقة)</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('evening', 'أذكار المساء الكاملة')">
+                    <span>🌙 أذكار المساء (كاملة وموثقة)</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('sleep', 'أذكار النوم والاستيقاظ')">
+                    <span>🛌 أذكار النوم (الكاملة)</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('wake_up', 'أذكار الاستيقاظ من النوم')">
+                    <span>⏰ أذكار الاستيقاظ من النوم</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('dress_undress', 'أذكار لبس ونزع الثوب')">
+                    <span>👕 أذكار اللباس والكسوة</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('toilet_adhkar', 'أذكار دخول وخروج الخلاء')">
+                    <span>🚪 أذكار الخلاء</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('ablution_adhkar', 'أذكار الوضوء')">
+                    <span>💧 أذكار الوضوء الطهارة</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('home_adhkar', 'أذكار المنزل والخروج منه')">
+                    <span>🏠 أذكار المنزل</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('mosque_adhkar', 'أذكار المسجد والدخول والخروج')">
+                    <span>🕌 أذكار المسجد</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('adhan_adhkar', 'أذكار الأذان والمؤذن')">
+                    <span>📢 أذكار الأذان</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('prayer_adhkar', 'أذكار الصلاة الكاملة')">
+                    <span>📿 أذكار الصلاة الكاملة</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('food_adhkar', 'أذكار الطعام والشراب')">
+                    <span>🍽️ أذكار الطعام والشراب</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('travel_adhkar', 'أذكار السفر وركوب الدابة')">
+                    <span>✈️ أذكار السفر</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('sickness_ruqyah', 'أذكار المريض والرقية الشرعية')">
+                    <span>🩺 أذكار المريض والرقية الشرعية</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('distress_duaa', 'أدعية الكرب والهم والحزن')">
+                    <span>🌧️ أدعية الكرب والهم والحزن</span> <span>➔</span>
+                </div>
+                <div class="azkar-card" onclick="loadAzkarGroup('various_adhkar', 'الأذكار المتنوعة')">
+                    <span>🌦️ الأذكار المتنوعة (مطر، رياح، مجالس)</span> <span>➔</span>
+                </div>
+                ${customHtml}
+            `;
+        }
+
+        function openScreen(screenId, title) {
+            if(screenId === 'azkarCategories') {
+                updateCategoriesUI();
+            }
+            if(screenId === 'quranScreen') {
+                loadQuranSurahs();
+            }
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            document.getElementById('headerTitle').innerText = title;
+            document.getElementById('backBtn').style.display = (screenId === 'mainMenu') ? 'none' : 'block';
+        }
+
+        function goHome() {
+            openScreen('mainMenu', 'حصن المسلم الكامل');
+        }
+
+        function loadAzkarGroup(groupKey, title) {
+            activeAzkarList = azkarGroups[groupKey];
+            if(!activeAzkarList || activeAzkarList.length === 0) {
+                alert('لا توجد أذكار في هذا القسم حالياً.');
+                return;
+            }
+            currentCount = 0;
+            currentZekrIndex = 0;
+            openScreen('counterScreen', title);
+            updateCounterUI();
+        }
+
+        function incrementCount() {
+            currentCount++;
+            let currentItem = activeAzkarList[currentZekrIndex];
+            
+            if (currentCount >= currentItem.count) {
+                setTimeout(() => {
+                    if (currentZekrIndex < activeAzkarList.length - 1) {
+                        currentZekrIndex++;
+                        currentCount = 0;
+                        updateCounterUI();
+                    } else {
+                        alert('ما شاء الله! أتممت أذكار هذا القسم بنجاح تقبل الله طاعتك.');
+                        goHome();
+                    }
+                }, 150);
+            }
+            updateCounterUI();
+        }
+
+        function resetCount() {
+            currentCount = 0;
+            updateCounterUI();
+        }
+
+        function skipZekr() {
+            if (currentZekrIndex < activeAzkarList.length - 1) {
+                currentZekrIndex++;
+                currentCount = 0;
+                updateCounterUI();
+            } else {
+                alert('هذا هو الذكر الأخير في القسم.');
+            }
+        }
+
+        function updateCounterUI() {
+            document.getElementById('countDisplay').innerText = currentCount;
+            if(activeAzkarList.length > 0) {
+                let currentItem = activeAzkarList[currentZekrIndex];
+                document.getElementById('zekrTextDisplay').innerText = currentItem.text;
+                document.getElementById('zekrRefDisplay').innerText = `[ ${currentItem.ref} ]`;
+                document.getElementById('targetInfoDisplay').innerText = `العدد المطلوب: ${currentItem.count}`;
+                document.getElementById('counterProgressIndicator').innerText = `الذكر ${currentZekrIndex + 1} من ${activeAzkarList.length}`;
+            }
+        }
+
+        function incrementSoloCount() {
+            soloCount++;
+            document.getElementById('soloCountDisplay').innerText = soloCount;
+        }
+
+        function resetSoloCount() {
+            soloCount = 0;
+            document.getElementById('soloCountDisplay').innerText = soloCount;
+        }
+
+        function saveCustomZekr() {
+            let text = document.getElementById('newZekrText').value;
+            let count = parseInt(document.getElementById('newZekrCount').value) || 3;
+            if(text.trim() === "") {
+                alert('الرجاء كتابة نص الذكر أولاً');
+                return;
+            }
+            
+            let newObj = { text: text, count: count, ref: "أذكار مخصصة بواسطة Mohamed Waleed" };
+            customAzkarList.push(newObj);
+            azkarGroups['custom'] = customAzkarList;
+            
+            localStorage.setItem('myCustomAzkar', JSON.stringify(customAzkarList));
+
+            alert('تم حفظ الذكر بنجاح! ستجده الآن في قائمة الأقسام تحت اسم (أذكاري الخاصة).');
+            document.getElementById('newZekrText').value = "";
+            goHome();
+        }
+
+        function changeFontSize(size) {
+            document.documentElement.style.setProperty('--font-size', size);
+        }
+
+        // Quran API Functions
+        function loadQuranSurahs() {
+            const container = document.getElementById('quranSurahsList');
+            container.innerHTML = "جاري تحميل السور...";
+            
+            fetch('https://api.alquran.cloud/v1/surah')
+                .then(response => response.json())
+                .then(data => {
+                    if(data.code === 200) {
+                        container.innerHTML = "";
+                        data.data.forEach(surah => {
+                            let btn = document.createElement('div');
+                            btn.className = 'menu-btn';
+                            btn.style.padding = '10px 14px';
+                            btn.style.fontSize = '15px';
+                            btn.innerHTML = `<span>${surah.number}. ${surah.name} (${surah.englishName})</span> <span style="font-size:12px; color:#666;">${surah.numberOfAyahs} آية</span>`;
+                            btn.onclick = function() {
+                                loadSurahAyahs(surah.number, surah.name);
+                            };
+                            container.appendChild(btn);
+                        });
+                    }
+                })
+                .catch(error => {
+                    container.innerHTML = "تعذر تحميل السور، تأكد من اتصال الإنترنت.";
+                });
+        }
+
+        let currentAyahsList = [];
+        let currentAyahIndex = 0;
+
+        function loadSurahAyahs(surahNumber, surahName) {
+            openScreen('quranReadScreen', surahName);
+            document.getElementById('surahTitleHeader').innerText = surahName;
+            document.getElementById('quranAyatDisplay').innerText = "جاري تحميل الآيات...";
+
+            fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`)
+                .then(response => response.json())
+                .then(data => {
+                    if(data.code === 200) {
+                        currentAyahsList = data.data.ayahs;
+                        currentAyahIndex = 0;
+                        displayAyahsChunk();
+                    }
+                });
+        }
+
+        function displayAyahsChunk() {
+            let displayText = "";
+            let endIndex = Math.min(currentAyahIndex + 5, currentAyahsList.length);
+            for(let i = currentAyahIndex; i < endIndex; i++) {
+                displayText += `${currentAyahsList[i].text} ﴿${currentAyahsList[i].numberInSurah}﴾ `;
+            }
+            document.getElementById('quranAyatDisplay').innerText = displayText;
+        }
+
+        function nextAyatPage() {
+            currentAyahIndex += 5;
+            if(currentAyahIndex >= currentAyahsList.length) {
+                alert('هذه نهاية السورة.');
+                currentAyahIndex = 0;
+            }
+            displayAyahsChunk();
+        }
+
+        updateCategoriesUI();
+    </script>
+</body>
+</html>
